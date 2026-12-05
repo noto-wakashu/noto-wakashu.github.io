@@ -3,14 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><!-- 試作のあいだは検索に出さない。正式公開で外す -->
-<title>能登若衆の会｜若者の能登での挑戦を応援する</title>
+<title>能登若衆の会｜能登の若者がつながるコミュニティ</title>
 <meta name="description" content="能登に関わる10代後半〜30代前半の若者のコミュニティ。月に2回ほど、能登のどこかで「若衆会」を開いています。">
 <!-- 検索・共有カード（正式URL＝https://noto-wakashu.com/ 2026-11-11 本人決定。ドメインが変わったらこの塊と sitemap.xml・robots.txt を直す） -->
 <link rel="canonical" href="https://noto-wakashu.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="能登若衆の会">
-<meta property="og:title" content="能登若衆の会｜若者の能登での挑戦を応援する">
+<meta property="og:title" content="能登若衆の会｜能登の若者がつながるコミュニティ">
 <meta property="og:description" content="能登に関わる10代後半〜30代前半の若者のコミュニティ。月に2回ほど、能登のどこかで「若衆会」を開いています。">
 <meta property="og:url" content="https://noto-wakashu.com/">
 <meta property="og:image" content="https://noto-wakashu.com/img/ogp.jpg">
@@ -22,6 +21,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/kv1_senmaida.jpg" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -30,7 +30,7 @@
       "@type": "Organization",
       "@id": "https://noto-wakashu.com/#org",
       "name": "能登若衆の会",
-      "alternateName": ["能登若衆", "Noto Wakashu"],
+      "alternateName": ["能登若衆", "若衆の会", "Noto Wakashu"],
       "url": "https://noto-wakashu.com/",
       "logo": "https://noto-wakashu.com/img/logo.png",
       "image": "https://noto-wakashu.com/img/ogp.jpg",
@@ -38,8 +38,9 @@
       "email": "noto.wakashu@gmail.com",
       "foundingDate": "2025-03",
       "founder": { "@type": "Person", "name": "古矢拓夢" },
+      "award": "令和8年度 石川地域づくり表彰 奨励賞（関係人口部門）",
       "areaServed": { "@type": "Place", "name": "能登半島（石川県）" },
-      "sameAs": ["https://www.instagram.com/noto_wakashu/"]
+      "sameAs": ["https://www.instagram.com/noto_wakashu/", "https://app.ishikawanowa.pref.ishikawa.lg.jp/group-list/group-list002/detail/chl0000000000000980"]
     },
     {
       "@type": "WebSite",
@@ -110,6 +111,7 @@
   .news li { display: grid; grid-template-columns: 96px 92px 1fr; gap: 18px; align-items: center; padding: 12px 0; border-bottom: 1px solid #d4d4d4; }
   .news li time { font-size: 14px; font-weight: 700; color: #555; }
   .news li img { width: 92px; height: 62px; object-fit: cover; }
+  .news li img.logo-thumb { object-fit: contain; background: #fff; padding: 10px 8px; }
   .news li p { text-wrap: balance; margin: 0; font-size: 15px; font-weight: 700; line-height: 1.7; }
   .news li p a { color: inherit; }
   .news li p a .ext { font-size: 11px; margin-left: 6px; color: var(--key); }
@@ -248,7 +250,7 @@
   .ft .sns a { width: 54px; height: 54px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; }
   .ft .map { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 40px; list-style: none; margin: 0 0 50px; padding: 0; font-size: 13px; font-weight: 700; }
   .ft .map a::before { content: ""; display: inline-block; width: 6px; height: 8px; margin-right: 6px; vertical-align: 1px; background-color: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 4.5l7.5 7.5L9 19.5' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 4.5l7.5 7.5L9 19.5' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
-  .ft .logo img { height: 64px; margin: 0 auto 8px; }
+  .ft .logo img { height: 64px; width: auto; margin: 0 auto 8px; }
   .ft .org { font-size: 12px; font-weight: 700; margin: 0 0 40px; }
   .ft .copy { background: #000; color: #fff; margin: 0 -20px; font-size: 12px; font-weight: 700; padding: 8px; }
 
@@ -360,7 +362,7 @@
 </defs></svg>
 
 <header class="hd">
-  <a class="logo" href="#top"><img src="img/logo.png" alt="能登若衆の会"></a>
+  <a class="logo" href="#top"><img src="img/logo_s.png" width="341" height="130" alt="能登若衆の会"></a>
   <nav>
     <ul>
       <li><a class="cur en" href="#top">TOP</a></li>
@@ -406,11 +408,12 @@
       <div class="hl"><h2>お知らせ</h2><p class="en">NEWS</p></div>
       <div>
         <ul>
-          <li><time class="en">2026.11</time><img src="img/news_r27.jpg" alt="第27回 若衆会（七尾市中島町小牧）の集合写真"><p><a href="https://www.instagram.com/p/DgCdGyvE5sc/" target="_blank" rel="noopener"><span class="nw">第27回 若衆会を</span><span class="nw">七尾市中島町小牧で</span><span class="nw">開きました<svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p></li>
-          <li><time class="en">2026.09.30</time><img src="img/news_r26.jpg" alt="第26回 若衆会（輪島市南志見）の様子"><p><span class="nw">第26回 若衆会を</span><span class="nw">輪島市南志見で開きました</span></p></li>
-          <li><time class="en">2026.08.07</time><img src="img/news_r25.jpg" alt="第25回 若衆会のBBQ（奥能登ブリッジ）"><p><span class="nw">第25回 若衆会を</span><span class="nw">奥能登ブリッジで</span><span class="nw">開きました（BBQ）</span></p></li>
-          <li><time class="en">2026.07</time><img src="img/news_abare.jpg" alt="あばれ祭でキリコを担ぐ若衆"><p><span class="nw">あばれ祭で</span><span class="nw">メンバー34人が</span><span class="nw">キリコを担ぎました</span></p></li>
-          <li><time class="en">2026.06.30</time><img src="img/news_r24.jpg" alt="第24回 若衆会（ゲストハウス黒島）の様子"><p><span class="nw">第24回 若衆会を</span><span class="nw">ゲストハウス黒島で開きました</span></p></li>
+          <li><time class="en">2026.12</time><img class="logo-thumb" src="img/logo_s.png" alt="" loading="lazy"><p><a href="https://www.pref.ishikawa.lg.jp/shinkou/hyoushou/hyoushou.html" target="_blank" rel="noopener"><span class="nw">令和8年度</span><span class="nw">石川地域づくり表彰で</span><span class="nw">奨励賞（関係人口部門）を</span><span class="nw">受賞しました<svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p></li>
+          <li><time class="en">2026.11</time><img src="img/news_r27.jpg" alt="第27回 若衆会（七尾市中島町小牧）の集合写真" loading="lazy"><p><a href="https://www.instagram.com/p/DgCdGyvE5sc/" target="_blank" rel="noopener"><span class="nw">第27回 若衆会を</span><span class="nw">七尾市中島町小牧で</span><span class="nw">開きました<svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p></li>
+          <li><time class="en">2026.09.30</time><img src="img/news_r26.jpg" alt="第26回 若衆会（輪島市南志見）の様子" loading="lazy"><p><span class="nw">第26回 若衆会を</span><span class="nw">輪島市南志見で開きました</span></p></li>
+          <li><time class="en">2026.08.07</time><img src="img/news_r25.jpg" alt="第25回 若衆会のBBQ（奥能登ブリッジ）" loading="lazy"><p><span class="nw">第25回 若衆会を</span><span class="nw">奥能登ブリッジで</span><span class="nw">開きました（BBQ）</span></p></li>
+          <li><time class="en">2026.07</time><img src="img/news_abare.jpg" alt="あばれ祭でキリコを担ぐ若衆" loading="lazy"><p><span class="nw">あばれ祭で</span><span class="nw">メンバー34人が</span><span class="nw">キリコを担ぎました</span></p></li>
+          <li><time class="en">2026.06.30</time><img src="img/news_r24.jpg" alt="第24回 若衆会（ゲストハウス黒島）の様子" loading="lazy"><p><span class="nw">第24回 若衆会を</span><span class="nw">ゲストハウス黒島で開きました</span></p></li>
         </ul>
         <p class="more-row">これまでの活動は <a class="tlink" href="https://www.instagram.com/noto_wakashu/" target="_blank" rel="noopener">Instagram<svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a> で見られます</p>
       </div>
@@ -428,7 +431,7 @@
     <svg class="kira r" viewBox="-50 -50 100 100" style="width:34px;left:12%;top:900px"><use href="#maru" x="-50" y="-50" width="100" height="100"/></svg>
     <svg class="kira o" viewBox="-50 -50 100 100" style="width:110px;right:9%;top:1180px;transform:rotate(-24deg)"><use href="#kira" x="-50" y="-50" width="100" height="100"/></svg>
     <div class="row1">
-      <img src="img/about_r24.jpg" alt="第24回 若衆会で、発表に拍手を送る参加者">
+      <img src="img/about_r24.jpg" alt="第24回 若衆会で、発表に拍手を送る参加者" loading="lazy">
       <div class="txt">
         <h3 class="catch">若者の能登での挑戦を、応援する。</h3>
         <p class="since en">2025.3 <small>START</small></p>
@@ -440,7 +443,7 @@
       </div>
     </div>
     <div class="row2">
-      <img src="img/about_bg_inekari.jpg" alt="稲刈りのあと、はざ掛けの前で笑うメンバー">
+      <img src="img/about_bg_inekari.jpg" alt="稲刈りのあと、はざ掛けの前で笑うメンバー" loading="lazy">
       <div class="over">
         <div class="l">“集まる・挑戦する・学ぶ”<br>能登の若者がつながる<br>コミュニティ</div>
         <div class="r">能登若衆の会は、<br>能登に生まれ育った人、<br>移り住んだ人、県外から通う人が<br>市町や仕事の垣根を越えて集まる会です。<br>「能登を世界で一番<br>ワクワクが生まれる場所に」を<br>目指しています。</div>
@@ -452,7 +455,7 @@
   <section class="sec origin" id="origin">
     <div class="ttl"><h2>会のはじまり</h2></div>
     <div class="wrap2">
-      <img src="img/origin_kuroshima.jpg" alt="黒島から見た日本海の夕日">
+      <img src="img/origin_kuroshima.jpg" alt="黒島から見た日本海の夕日" loading="lazy">
       <div>
         <p>2024年1月1日の能登半島地震のあと、能登では復興やまちづくりの話し合いが続いています。その場の多くは40代より上の世代が中心で、若い世代の声はほとんどありませんでした。そのことへの違和感と悔しさが、この会の原点です。</p>
         <p>2025年3月、輪島市のゲストハウス黒島で、第1回の若衆会を開きました。いまはメンバーそれぞれが、仮設住宅での移動販売、大学生の受け入れ、森づくりや地域行事への参加など、自分のフィールドで復興と地域づくりに関わっています。</p>
@@ -479,7 +482,7 @@
     <div class="inner">
       <div class="ttl"><h2>これまでの企画</h2></div>
       <div class="plist">
-        <img src="img/projects_ryouri.jpg" alt="ばあちゃんの里山料理教室で、鍋を囲んで料理する若者" style="object-position:45% 50%">
+        <img src="img/projects_ryouri.jpg" alt="ばあちゃんの里山料理教室で、鍋を囲んで料理する若者" style="object-position:45% 50%" loading="lazy">
         <ul>
           <li><p class="d en">2026.03 / 輪島市黒島</p><h3>黒島の祭りを写真でふりかえる</h3></li>
           <li><p class="d en">2026.03 / 七尾市能登島</p><h3>能登島に柚子を植える</h3></li>
@@ -516,7 +519,7 @@
 
   <section class="sec" id="wakagashira">
     <div class="wkg inner">
-      <img src="img/wkg_r24.jpg" alt="第24回 若衆会の集合写真。若頭のみなさんも一緒に写っている">
+      <img src="img/wkg_r24.jpg" alt="第24回 若衆会の集合写真。若頭のみなさんも一緒に写っている" loading="lazy">
       <div>
         <span class="redlb">若頭のみなさん</span>
         <p style="margin:0">会には、若者の挑戦を応援する先輩世代の「若頭」も参加しています。県の副知事や能登官民連携復興センターの職員、能登の経営者など、立場のちがう大人が、若衆会で同じテーブルを囲み、相談に乗ってくれています。</p>
@@ -574,14 +577,17 @@
     <div class="inner">
       <h2 class="cap en">MEDIA</h2>
       <div class="tiles">
-        <div><small class="en">2026.07</small>朝日新聞</div>
+        <div><small class="en">2026.07</small><a class="tlink" href="https://www.asahi.com/articles/ASV76149DV76PJLB00QM.html" target="_blank" rel="noopener">朝日新聞<svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         <div><small class="en">2026 夏</small>もっといしかわ Vol.012</div>
+        <div><small class="en">2026.06</small><a class="tlink" href="https://newsdig.tbs.co.jp/articles/mro/2694325" target="_blank" rel="noopener">MRO北陸放送<svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         <div><small class="en">2026.05</small>MRO北陸放送</div>
+        <div><small class="en">2026.05</small>北國新聞</div>
         <div><small class="en">2026.05</small>北陸中日新聞</div>
-        <div><small class="en">2026.03</small>北國新聞</div>
+        <div><small class="en">2026.03</small><a class="tlink" href="https://www.hokkoku.co.jp/articles/-/2062121" target="_blank" rel="noopener">北國新聞<svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         <div><small class="en">2026.03</small>北陸中日新聞</div>
         <div><small class="en">2026.03</small>中日新聞</div>
-        <div><small class="en">2026.01</small>北國新聞</div>
+        <div><small class="en">2026.02</small><a class="tlink" href="https://www.ishikawa-tv.com/news/itc/00006783" target="_blank" rel="noopener">石川テレビ<svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div><small class="en">2026.01</small><a class="tlink" href="https://www.hokkoku.co.jp/articles/-/1986878" target="_blank" rel="noopener">北國新聞<svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
     </div>
   </section>
@@ -619,7 +625,7 @@
     <li><a href="#support">応援する</a></li>
     <li><a href="#contact">お問い合わせ</a></li>
   </ul>
-  <div class="logo"><img src="img/logo.png" alt="能登若衆の会"></div>
+  <div class="logo"><img src="img/logo_s.png" width="341" height="130" alt="能登若衆の会" loading="lazy"></div>
   <p class="org">能登若衆の会</p>
   <div class="copy en">Copyright Noto Wakashu All Rights Reserved.</div>
 </footer>
