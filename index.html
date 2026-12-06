@@ -21,7 +21,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" as="image" href="img/kv1_senmaida.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="img/kv1_senmaida.webp" type="image/webp" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -162,6 +162,7 @@
   .bento { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; height: 560px; }
   .bento div { position: relative; display: block; background: #ccc center/cover; overflow: hidden; }
   .bento div:first-child { grid-row: span 2; }
+  .bento img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } /* 背景の写真を img にして、画面に近づいてから読む */
   .bento .lb { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.3); color: #fff; font-size: 18px; font-weight: 700; letter-spacing: .07em; line-height: 1.2; padding: 10px; text-align: center; }
   .bento .lb small { display: block; font-size: 12px; font-weight: 500; letter-spacing: .04em; margin-top: 6px; line-height: 1.7; }
   .center { text-align: center; margin-top: 46px; }
@@ -197,7 +198,7 @@
 
   /* 応援のお願い＝写真を敷いた帯 */
   .support { position: relative; color: #fff; overflow: hidden; }
-  .support .bgimg { position: absolute; inset: -20px; background: url("img/support_bg.jpg") center 70%/cover; filter: blur(6px) brightness(.45); }
+  .support .bgimg { position: absolute; inset: -20px; background: url("img/support_bg.webp") center 70%/cover; filter: blur(6px) brightness(.45); }
   .support .inner { position: relative; }
   .support .ttl h2 { color: #fff; }
   .support .lead { color: #fff; }
@@ -384,12 +385,13 @@
   <div class="kv">
     <h1 class="tate">若者の能登での<br>挑戦を応援する</h1>
     <div class="track">
-      <div class="slide" style="background-image:url('img/kv1_senmaida.jpg'); background-position:60% 55%"></div>
-      <div class="slide" style="background-image:url('img/kv2_wakashukai.jpg'); background-position:center 55%"></div>
-      <div class="slide" style="background-image:url('img/kv3_taiko.jpg'); background-position:62% 40%"></div>
-      <div class="slide" style="background-image:url('img/kv4_umi.jpg'); background-position:center 60%"></div>
-      <div class="slide" style="background-image:url('img/kv5_abare.jpg'); background-position:35% 55%"></div>
-      <div class="slide" style="background-image:url('img/kv6_yuki.jpg'); background-position:center 65%"></div>
+      <div class="slide" style="background-image:url('img/kv1_senmaida.webp'); background-position:60% 55%"></div>
+      <div class="slide" style="background-image:url('img/kv2_wakashukai.webp'); background-position:center 55%"></div>
+      <!-- 3〜5枚目は最初の画面に見えないので、読み込みが終わってから（またはその写真へ動く前に）読む＝下の script の setBg -->
+      <div class="slide" data-bg="img/kv3_taiko.webp" style="background-position:62% 40%"></div>
+      <div class="slide" data-bg="img/kv4_umi.webp" style="background-position:center 60%"></div>
+      <div class="slide" data-bg="img/kv5_abare.webp" style="background-position:35% 55%"></div>
+      <div class="slide" style="background-image:url('img/kv6_yuki.webp'); background-position:center 65%"></div>
     </div>
   </div>
   <div class="bars"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -409,11 +411,11 @@
       <div>
         <ul>
           <li><time class="en">2026.12</time><img class="logo-thumb" src="img/logo_s.png" alt="" loading="lazy"><p><a href="https://www.pref.ishikawa.lg.jp/shinkou/hyoushou/hyoushou.html" target="_blank" rel="noopener"><span class="nw">令和8年度</span><span class="nw">石川地域づくり表彰で</span><span class="nw">奨励賞（関係人口部門）を</span><span class="nw">受賞しました<svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p></li>
-          <li><time class="en">2026.11</time><img src="img/news_r27.jpg" alt="第27回 若衆会（七尾市中島町小牧）の集合写真" loading="lazy"><p><a href="https://www.instagram.com/p/DgCdGyvE5sc/" target="_blank" rel="noopener"><span class="nw">第27回 若衆会を</span><span class="nw">七尾市中島町小牧で</span><span class="nw">開きました<svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p></li>
-          <li><time class="en">2026.09.30</time><img src="img/news_r26.jpg" alt="第26回 若衆会（輪島市南志見）の様子" loading="lazy"><p><span class="nw">第26回 若衆会を</span><span class="nw">輪島市南志見で開きました</span></p></li>
-          <li><time class="en">2026.08.07</time><img src="img/news_r25.jpg" alt="第25回 若衆会のBBQ（奥能登ブリッジ）" loading="lazy"><p><span class="nw">第25回 若衆会を</span><span class="nw">奥能登ブリッジで</span><span class="nw">開きました（BBQ）</span></p></li>
-          <li><time class="en">2026.07</time><img src="img/news_abare.jpg" alt="あばれ祭でキリコを担ぐ若衆" loading="lazy"><p><span class="nw">あばれ祭で</span><span class="nw">メンバー34人が</span><span class="nw">キリコを担ぎました</span></p></li>
-          <li><time class="en">2026.06.30</time><img src="img/news_r24.jpg" alt="第24回 若衆会（ゲストハウス黒島）の様子" loading="lazy"><p><span class="nw">第24回 若衆会を</span><span class="nw">ゲストハウス黒島で開きました</span></p></li>
+          <li><time class="en">2026.11</time><img src="img/news_r27.webp" alt="第27回 若衆会（七尾市中島町小牧）の集合写真" loading="lazy"><p><a href="https://www.instagram.com/p/DgCdGyvE5sc/" target="_blank" rel="noopener"><span class="nw">第27回 若衆会を</span><span class="nw">七尾市中島町小牧で</span><span class="nw">開きました<svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></p></li>
+          <li><time class="en">2026.09.30</time><img src="img/news_r26.webp" alt="第26回 若衆会（輪島市南志見）の様子" loading="lazy"><p><span class="nw">第26回 若衆会を</span><span class="nw">輪島市南志見で開きました</span></p></li>
+          <li><time class="en">2026.08.07</time><img src="img/news_r25.webp" alt="第25回 若衆会のBBQ（奥能登ブリッジ）" loading="lazy"><p><span class="nw">第25回 若衆会を</span><span class="nw">奥能登ブリッジで</span><span class="nw">開きました（BBQ）</span></p></li>
+          <li><time class="en">2026.07</time><img src="img/news_abare.webp" alt="あばれ祭でキリコを担ぐ若衆" loading="lazy"><p><span class="nw">あばれ祭で</span><span class="nw">メンバー34人が</span><span class="nw">キリコを担ぎました</span></p></li>
+          <li><time class="en">2026.06.30</time><img src="img/news_r24.webp" alt="第24回 若衆会（ゲストハウス黒島）の様子" loading="lazy"><p><span class="nw">第24回 若衆会を</span><span class="nw">ゲストハウス黒島で開きました</span></p></li>
         </ul>
         <p class="more-row">これまでの活動は <a class="tlink" href="https://www.instagram.com/noto_wakashu/" target="_blank" rel="noopener">Instagram<svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a> で見られます</p>
       </div>
@@ -431,7 +433,7 @@
     <svg class="kira r" viewBox="-50 -50 100 100" style="width:34px;left:12%;top:900px"><use href="#maru" x="-50" y="-50" width="100" height="100"/></svg>
     <svg class="kira o" viewBox="-50 -50 100 100" style="width:110px;right:9%;top:1180px;transform:rotate(-24deg)"><use href="#kira" x="-50" y="-50" width="100" height="100"/></svg>
     <div class="row1">
-      <img src="img/about_r24.jpg" alt="第24回 若衆会で、発表に拍手を送る参加者" loading="lazy">
+      <img src="img/about_r24.webp" alt="第24回 若衆会で、発表に拍手を送る参加者" loading="lazy">
       <div class="txt">
         <h3 class="catch">若者の能登での挑戦を、応援する。</h3>
         <p class="since en">2025.3 <small>START</small></p>
@@ -443,7 +445,7 @@
       </div>
     </div>
     <div class="row2">
-      <img src="img/about_bg_inekari.jpg" alt="稲刈りのあと、はざ掛けの前で笑うメンバー" loading="lazy">
+      <img src="img/about_bg_inekari.webp" alt="稲刈りのあと、はざ掛けの前で笑うメンバー" loading="lazy">
       <div class="over">
         <div class="l">“集まる・挑戦する・学ぶ”<br>能登の若者がつながる<br>コミュニティ</div>
         <div class="r">能登若衆の会は、<br>能登に生まれ育った人、<br>移り住んだ人、県外から通う人が<br>市町や仕事の垣根を越えて集まる会です。<br>「能登を世界で一番<br>ワクワクが生まれる場所に」を<br>目指しています。</div>
@@ -455,7 +457,7 @@
   <section class="sec origin" id="origin">
     <div class="ttl"><h2>会のはじまり</h2></div>
     <div class="wrap2">
-      <img src="img/origin_kuroshima.jpg" alt="黒島から見た日本海の夕日" loading="lazy">
+      <img src="img/origin_kuroshima.webp" alt="黒島から見た日本海の夕日" loading="lazy">
       <div>
         <p>2024年1月1日の能登半島地震のあと、能登では復興やまちづくりの話し合いが続いています。その場の多くは40代より上の世代が中心で、若い世代の声はほとんどありませんでした。そのことへの違和感と悔しさが、この会の原点です。</p>
         <p>2025年3月、輪島市のゲストハウス黒島で、第1回の若衆会を開きました。いまはメンバーそれぞれが、仮設住宅での移動販売、大学生の受け入れ、森づくりや地域行事への参加など、自分のフィールドで復興と地域づくりに関わっています。</p>
@@ -467,9 +469,9 @@
     <div class="inner">
       <div class="ttl"><h2>活動</h2></div>
       <div class="bento">
-        <div style="background-image:url('img/act_kai.jpg'); background-position:center 55%"><span class="lb">若衆会<small>集まる</small></span></div>
-        <div style="background-image:url('img/act_challenge.jpg'); background-position:50% 35%"><span class="lb">チャレンジ企画<small>挑戦する</small></span></div>
-        <div style="background-image:url('img/act_kenshu.jpg'); background-position:60% 60%"><span class="lb">研修<small>学ぶ</small></span></div>
+        <div><img src="img/act_kai.webp" alt="" loading="lazy" style="object-position:center 55%"><span class="lb">若衆会<small>集まる</small></span></div>
+        <div><img src="img/act_challenge.webp" alt="" loading="lazy" style="object-position:50% 35%"><span class="lb">チャレンジ企画<small>挑戦する</small></span></div>
+        <div><img src="img/act_kenshu.webp" alt="" loading="lazy" style="object-position:60% 60%"><span class="lb">研修<small>学ぶ</small></span></div>
       </div>
       <div class="join-cta">
         <p>若衆会や活動に参加したい方へ</p>
@@ -482,7 +484,7 @@
     <div class="inner">
       <div class="ttl"><h2>これまでの企画</h2></div>
       <div class="plist">
-        <img src="img/projects_ryouri.jpg" alt="ばあちゃんの里山料理教室で、鍋を囲んで料理する若者" style="object-position:45% 50%" loading="lazy">
+        <img src="img/projects_ryouri.webp" alt="ばあちゃんの里山料理教室で、鍋を囲んで料理する若者" style="object-position:45% 50%" loading="lazy">
         <ul>
           <li><p class="d en">2026.03 / 輪島市黒島</p><h3>黒島の祭りを写真でふりかえる</h3></li>
           <li><p class="d en">2026.03 / 七尾市能登島</p><h3>能登島に柚子を植える</h3></li>
@@ -509,17 +511,17 @@
 
   <section class="band" aria-label="能登の風景">
     <div class="band-track">
-      <figure><img src="img/band_senmaida.jpg" width="1100" height="733" alt="輪島市の白米千枚田と日本海" loading="lazy"><figcaption>輪島市 白米千枚田</figcaption></figure>
-      <figure><img src="img/band_rokkozaki.jpg" width="733" height="1100" alt="雪の禄剛埼灯台と「能登半島最先端」の柱" loading="lazy"><figcaption>珠洲市 禄剛埼灯台</figcaption></figure>
-      <figure><img src="img/band_kigu.jpg" width="1100" height="828" alt="志賀町の機具岩" loading="lazy"><figcaption>志賀町 機具岩</figcaption></figure>
-      <figure><img src="img/band_mitsuke.jpg" width="825" height="1100" alt="珠洲市の見附島" loading="lazy"><figcaption>珠洲市 見附島</figcaption></figure>
-      <figure><img src="img/band_kuroshima.jpg" width="825" height="1100" alt="輪島市黒島の、海へ下りる石段と家並み" loading="lazy"><figcaption>輪島市 黒島</figcaption></figure>
+      <figure><img src="img/band_senmaida.webp" width="1080" height="720" alt="輪島市の白米千枚田と日本海" loading="lazy"><figcaption>輪島市 白米千枚田</figcaption></figure>
+      <figure><img src="img/band_rokkozaki.webp" width="480" height="720" alt="雪の禄剛埼灯台と「能登半島最先端」の柱" loading="lazy"><figcaption>珠洲市 禄剛埼灯台</figcaption></figure>
+      <figure><img src="img/band_kigu.webp" width="957" height="720" alt="志賀町の機具岩" loading="lazy"><figcaption>志賀町 機具岩</figcaption></figure>
+      <figure><img src="img/band_mitsuke.webp" width="540" height="720" alt="珠洲市の見附島" loading="lazy"><figcaption>珠洲市 見附島</figcaption></figure>
+      <figure><img src="img/band_kuroshima.webp" width="540" height="720" alt="輪島市黒島の、海へ下りる石段と家並み" loading="lazy"><figcaption>輪島市 黒島</figcaption></figure>
     </div>
   </section>
 
   <section class="sec" id="wakagashira">
     <div class="wkg inner">
-      <img src="img/wkg_r24.jpg" alt="第24回 若衆会の集合写真。若頭のみなさんも一緒に写っている" loading="lazy">
+      <img src="img/wkg_r24.webp" alt="第24回 若衆会の集合写真。若頭のみなさんも一緒に写っている" loading="lazy">
       <div>
         <span class="redlb">若頭のみなさん</span>
         <p style="margin:0">会には、若者の挑戦を応援する先輩世代の「若頭」も参加しています。県の副知事や能登官民連携復興センターの職員、能登の経営者など、立場のちがう大人が、若衆会で同じテーブルを囲み、相談に乗ってくれています。</p>
@@ -667,8 +669,13 @@
   addEventListener('scroll', markCur, { passive: true }); markCur();
 
   // 能登の風景の帯：同じ並びをもう1組つなげて、切れ目なく流す（半分まで動いたら最初に戻る）
+  // もう1組は、帯が画面に近づいてから作る（作った写真は「あとから読む」が効かず、ページを開いた時点で5枚とも読まれていた・2026-12-06）
   const band = document.querySelector('.band-track');
-  if (band && !matchMedia('(prefers-reduced-motion: reduce)').matches) [...band.children].forEach(f => { const c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; band.appendChild(c); });
+  const cloneBand = () => [...band.children].forEach(f => { const c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; band.appendChild(c); });
+  if (band && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const bandIo = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { bandIo.disconnect(); cloneBand(); } }, { rootMargin: '800px 0px' });
+    bandIo.observe(band);
+  }
 
   // メニュー（スマホ）
   const btn = document.querySelector('.hd .menu'), nav = document.querySelector('.hd nav');
@@ -681,8 +688,13 @@
   base.forEach(s => track.appendChild(s.cloneNode(true)));
   track.prepend(...base.map(s => s.cloneNode(true))); // 前に足す並びも同じ順に（1枚目の左に6枚目が見える）
   const slides = [...track.children];
+  // data-bg の写真（最初の画面に見えない3〜5枚目）は、読み込みが終わってから、またはその写真へ動く前に読む
+  const setBg = s => { if (s && s.dataset.bg) { s.style.backgroundImage = `url('${s.dataset.bg}')`; delete s.dataset.bg; } };
+  const setAll = () => slides.forEach(setBg);
+  if (document.readyState === 'complete') setAll(); else addEventListener('load', setAll);
   let i = n;
   const go = (k, anim = true) => {
+    [k - 1, k, k + 1, k + 2].forEach(j => setBg(slides[j]));
     i = k;
     track.style.transition = anim ? '' : 'none';
     const s = slides[i]; const x = s.offsetLeft - (kv.clientWidth - s.clientWidth) / 2;
